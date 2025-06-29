@@ -6,9 +6,6 @@ modes/
         mode.gd
 ```
 
-> [!Important]
-> If you want to create a new mode, using project source in Godot and duplicate and edit existing modes is highly recommended! 
-
 ## 1- `mode.cfg`
 
 In this file, the mode information is specified, including syntax-highlighting. Each mode must have a `mode.cfg` file with the following structure (all keys are required):
@@ -52,3 +49,30 @@ func save_file(path: String) -> void
 func auto_format() -> void
 ```
 Modes can transfer data within editor using `Global` autoload, it's a API between all part of project and internal API for editor.
+
+This is a good start template for `mode.gd`:
+```
+extends Node
+
+# You should load and parse your file here and return the content as string
+func load_file(path: String) -> String:
+	return ""
+
+# This function is for saving, to get current text in editor use "Global.get_editor_text()"
+func save_file(path: String) -> void:
+	pass
+
+# Here you can have auto formatting option (or havn't), this function is accessible using Ctrl+Alt+F.
+# Get current text: Global.get_editor_text()
+# Set text: Global.set_editor_text()
+# Access to editor node: Global.get_editor()
+# Note: If you are applying your edits in multiple steps, use Global.get_editor().begin_complex_operation() and Global.get_editor().end_complex_operation()
+# If you want ignore auto formatting, use "pass" inside function, DON'T REMOVE THIS FUNCTION
+# This is an example formatter with remove white spaces from both left and right sides of all lines
+func auto_format() -> void:
+	var content := Global.get_editor_text()
+	var lines := content.split("\n")
+	for i in lines.size():
+		var line := lines[i].strip_edges()
+	Global.set_editor_text("\n".join(lines))
+```
