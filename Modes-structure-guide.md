@@ -20,7 +20,8 @@ extensions=["example", "ex", "xmlp"]
 
 
 [highlighter]
-
+; This example highlighter is for python
+; Alpha for colors is mandatory
 number_color = Color(0.85, 1, 0.7, 1)
 symbol_color = Color(0.7, 0.8, 1, 1)
 function_color = Color(0.35, 0.7, 1, 1)
